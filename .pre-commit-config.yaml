@@ -8,12 +8,14 @@ repos:
       - id: ruff-format
         files: \.py$
 
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+  - repo: local
     hooks:
-      - id: mypy
-        files: \.py$
-        additional_dependencies: [types-PyYAML==6.0.12.20261122]
+      - id: ty
+        name: ty
+        entry: ty check
+        language: unsupported
+        types: [python]
+        pass_filenames: false
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0

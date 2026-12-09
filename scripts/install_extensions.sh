@@ -8,7 +8,7 @@ if command -v code &> /dev/null; then
         "charliermarsh.ruff"
         "ms-python.python"
         "ms-python.vscode-pylance"
-        "ms-python.mypy-type-checker"
+        "astral-sh.ty"
         "imagirom.hydralance"
         "redhat.vscode-yaml"
         "bierner.markdown-preview-github-styles"

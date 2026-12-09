@@ -6,7 +6,7 @@
             "Bash(pytest:*)",
             "Bash(ruff check:*)",
             "Bash(ruff format:*)",
-            "Bash(mypy:*)",
+            "Bash(ty check:*)",
             "Bash(pre-commit run:*)",
             "Bash(git status)",
             "Bash(git diff:*)",

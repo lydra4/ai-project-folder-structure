@@ -7,7 +7,7 @@ Config via Hydra, environment via conda (`env.yaml`).
 
 - `make setup` / `make remove`: create / delete the conda environment
 - `make test`: pytest with coverage
-- `make check`: pre-commit (ruff, mypy, yaml/json checks, gitleaks, nbstripout)
+- `make check`: pre-commit (ruff, ty, yaml/json checks, gitleaks, nbstripout)
 - `make build` / `make run`: Docker image / container (port 7860)
 
 ## Layout

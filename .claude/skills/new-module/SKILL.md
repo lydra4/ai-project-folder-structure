@@ -11,7 +11,7 @@ Reference examples: `src/utils/general_utils.py` and `tests/test_general_utils.p
 
 1. Place it in an existing `src/<area>/` folder if one fits; otherwise create the folder with an empty `__init__.py`.
 2. Add `logger = logging.getLogger(__name__)` at module level. Use the logger, never `print`.
-3. Type-hint every parameter and return value (mypy `disallow_untyped_defs` is on). Use modern syntax: `str | PathLike`, `list[str]`.
+3. Type-hint every parameter and return value (ruff `ANN` rules are on). Use modern syntax: `str | PathLike`, `list[str]`.
 4. Give parameters sensible defaults where appropriate (e.g. paths relative to repo root like `./config/...`).
 5. Error handling per CLAUDE.md: choose EAFP or LBYL by context, catch specific exceptions, and on fallback log why.
 6. Read settings from Hydra configs in `config/` rather than hard-coding values.
