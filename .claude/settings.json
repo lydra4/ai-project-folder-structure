@@ -3,11 +3,11 @@
         "allow": [
             "Bash(make test)",
             "Bash(make check)",
-            "Bash(pytest:*)",
-            "Bash(ruff check:*)",
-            "Bash(ruff format:*)",
-            "Bash(ty check:*)",
-            "Bash(pre-commit run:*)",
+            "Bash(uv run pytest:*)",
+            "Bash(uv run ruff check:*)",
+            "Bash(uv run ruff format:*)",
+            "Bash(uv run ty check:*)",
+            "Bash(uv run pre-commit run:*)",
             "Bash(git status)",
             "Bash(git diff:*)",
             "Bash(git log:*)",
@@ -24,7 +24,12 @@
             "Bash(make setup)",
             "Bash(make remove)",
             "Bash(pip install:*)",
-            "Bash(conda:*)"
+            "Bash(conda:*)",
+            "Bash(uv add:*)",
+            "Bash(uv remove:*)",
+            "Bash(uv sync:*)",
+            "Bash(uv lock:*)",
+            "Bash(uv pip:*)"
         ],
         "deny": [
             "Read(./.env)",

@@ -10,7 +10,7 @@ description: Suggest a Conventional Commit type and description for the current 
    - `feat`: new capability in src/ or the template
    - `fix`: bug fix
    - `docs`: README, CLAUDE.md, comments only
-   - `build`: dependencies, Dockerfile, env.yaml, requirements files
+   - `build`: dependencies (`pyproject.toml`, `uv.lock`), Dockerfile, `scripts/setup_env.sh`
    - `ci`: .github/workflows
    - `test`: tests only, with no change in src/. When src/ and its tests change together, use the src/ change's type (`feat`, `fix`, `refactor`)
    - `refactor`: code change with no behavior change
