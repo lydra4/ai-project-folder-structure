@@ -1,5 +1,4 @@
 import logging
-import logging.config
 from collections.abc import Iterator
 from pathlib import Path
 from unittest import mock
@@ -90,7 +89,7 @@ def test_default_config_path(monkeypatch: pytest.MonkeyPatch) -> None:
     opened_paths: list[str] = []
     real_open = open
 
-    def spy_open(path, *args, **kwargs):  # type: ignore[no-untyped-def]
+    def spy_open(path, *args, **kwargs):  # noqa: ANN001, ANN002, ANN003, ANN202
         opened_paths.append(str(path))
         return real_open(path, *args, **kwargs)
 
