@@ -23,19 +23,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.13" # Specify python version
-          cache: "pip"
-          cache-dependency-path: |
-            dev-requirements.txt
-            prod-requirements.txt
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r dev-requirements.txt -r prod-requirements.txt
+        run: uv sync --locked
 
       - name: Cache pre-commit hooks
         uses: actions/cache@v6
@@ -44,10 +36,10 @@ jobs:
           key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
 
       - name: Run pre-commit
-        run: pre-commit run --all-files
+        run: uv run pre-commit run --all-files
 
       - name: Run pytest
-        run: pytest -q --cov=src --cov-report=term-missing --cov-report=xml
+        run: uv run pytest -q --cov=src --cov-report=term-missing --cov-report=xml
 
   build-test-push:
     name: Docker Build, Scan & Push

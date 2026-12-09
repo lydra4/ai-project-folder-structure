@@ -1,6 +1,8 @@
-ARG PYTHON_VERSION="3.13"
+ARG PYTHON_VERSION="3.13.0"
 
+FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
 FROM python:${PYTHON_VERSION}-slim-bookworm AS base
+
 ARG DEBIAN_FRONTEND="noninteractive"
 
 ENV PYTHONUNBUFFERED=1 \
@@ -21,12 +23,15 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends build-essential && \
     rm -rf /var/lib/apt/lists/*
 
-RUN python -m venv /opt/venv
-ENV PATH="/opt/venv/bin:${PATH}"
+COPY --from=uv /uv /bin/uv
 
-COPY prod-requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r prod-requirements.txt
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_COMPILE_BYTECODE=1
+
+WORKDIR /build
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-cache
 
 FROM base AS runtime
 

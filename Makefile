@@ -17,10 +17,10 @@ setup:
 	bash scripts/setup_env.sh
 
 remove:
-	bash scripts/remove_env.sh
+	rm -rf .venv
 
 check:
-	pre-commit run --all-files
+	uv run pre-commit run --all-files
 
 test:
-	pytest -q --cov=src --cov-report=term-missing
+	uv run pytest -q --cov=src --cov-report=term-missing

@@ -10,7 +10,7 @@ description: Check changes the user just made, add or update unit tests when the
    - `.claude/skills/`: each skill is at `.claude/skills/<name>/SKILL.md`, its frontmatter has
      `name` and `description`, and `name` matches the folder.
    - `.claude/settings.json`: only `allow`, `ask`, `deny` under `permissions`.
-   - `config/*.yaml`: the Hydra config loads (`python -c` with `hydra.compose`, or run the entry point).
+   - `config/*.yaml`: the Hydra config loads (`uv run python -c` with `hydra.compose`, or run the entry point).
    - `data/01-raw/`: any change here is an error (raw data must never be modified).
    - `.env`: must not appear in the changes at all (only `.env.example`).
 3. Compare the changes against what was agreed earlier in the conversation and flag anything

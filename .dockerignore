@@ -7,8 +7,6 @@
 notebooks
 tests
 scripts
-env.yaml
-dev-requirements.txt
 .pre-commit-config.yaml
 .claude
 
