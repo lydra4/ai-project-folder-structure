@@ -48,7 +48,6 @@ else
     echo "⚠️ Pre-commit checks failed; review the output above."
 fi
 
-echo "🧹 Cleaning uv & pre-commit caches..."
+echo "🧹 Cleaning uv cache..."
 uv cache clean
-uv run pre-commit clean
 echo "✨ Cleanup done."
