@@ -21,8 +21,9 @@
         }
     },
     "ruff.importStrategy": "fromEnvironment",
-    "mypy-type-checker.importStrategy": "fromEnvironment",
-    "mypy-type-checker.reportingScope": "workspace",
+    "ty.importStrategy": "fromEnvironment",
+    "ty.diagnosticMode": "workspace",
+    "ty.disableLanguageServices": true,
     "files.eol": "\n",
     "files.insertFinalNewline": true,
     "files.trimFinalNewlines": true,
