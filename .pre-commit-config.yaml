@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.3
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         files: \.py$
@@ -9,11 +9,11 @@ repos:
         files: \.py$
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.3.1
+    rev: v2.4.1
     hooks:
       - id: mypy
         files: \.py$
-        additional_dependencies: [types-PyYAML==6.0.12.20260815]
+        additional_dependencies: [types-PyYAML==6.0.12.20261122]
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
