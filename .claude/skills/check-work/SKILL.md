@@ -18,7 +18,7 @@ description: Check changes the user just made, add or update unit tests when the
    (layout, `tests/test_<module>.py` naming, reusable code in `src/` not `notebooks/`,
    EAFP/LBYL and specific-exception rules).
 4. Check test coverage of the change. For every new or changed function in `src/`, find tests in
-   `tests/unit/<package>/test_<module>.py` that exercise the new behaviour.
+   `tests/test_<module>.py` that exercise the new behaviour.
    - If tests are missing, or existing tests fail only because the code was intentionally changed
      (renamed, moved, new parameter), add or update them, following the existing tests' style.
    - If a test fails because the source code is wrong, do not touch the test: report it as a bug.

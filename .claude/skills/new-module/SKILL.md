@@ -5,7 +5,7 @@ description: Create a new Python module in src/ with a matching test in tests/, 
 
 # New module
 
-Reference examples: `src/utils/general_utils.py` and `tests/test_general_utils.py`. Match their style.
+Reference examples: `template_module.py` and `template_test.py` in this folder. Match their style.
 
 ## Module (`src/<area>/<module>.py`)
 

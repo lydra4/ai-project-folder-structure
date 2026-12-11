@@ -44,3 +44,6 @@ skips = ["B101"]
 
 [tool.uv]
 link-mode = "copy"
+
+[tool.ty.src]
+exclude = [".claude"]
