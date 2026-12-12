@@ -5,7 +5,7 @@ Config via Hydra, environment via uv (`pyproject.toml` + `uv.lock`, Python 3.13.
 
 ## Commands
 
-- `make setup` / `make remove`: create / delete the uv environment (`.venv`)
+- `make setup` / `make remove`: create / delete the uv environment (`.venv`); `make setup` also installs the `ai-project` Claude plugin (skills: `/ai-project:check-work`, `/ai-project:commit-message`, `/ai-project:new-module`)
 - `uv add <pkg>` / `uv add --dev <pkg>`: add a production / dev library (never `pip install`)
 - `make test`: pytest with coverage
 - `make check`: pre-commit (ruff, ty, yaml/json checks, gitleaks, nbstripout)
